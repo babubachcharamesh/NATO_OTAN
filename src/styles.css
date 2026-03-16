@@ -1,0 +1,169 @@
+/* ADVANCED PREMIUM UI - NATO COMMAND DASHBOARD */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=Outfit:wght@300;600;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+    --bg-deep: #020111;
+    --primary-cyan: #00e5ff;
+    --neon-blue: #008cff;
+    --accent-gold: #ffcc00;
+    --glass-bg: rgba(6, 12, 26, 0.7);
+    --glass-border: rgba(0, 229, 255, 0.2);
+    --neon-shadow: 0 0 25px rgba(0, 229, 255, 0.25);
+    --text-glow: 0 0 10px rgba(0, 229, 255, 0.5);
+}
+
+/* Base Body Styling with Mesh Gradient Animation */
+.stApp {
+    background: 
+        radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+        radial-gradient(at 50% 0%, hsla(225,39%,10%,1) 0, transparent 50%), 
+        radial-gradient(at 100% 0%, hsla(339,49%,10%,1) 0, transparent 50%),
+        var(--bg-deep);
+    background-attachment: fixed;
+    color: #e0faff;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Scanning Line Animation Overlay */
+.stApp::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        transparent 50%,
+        rgba(0, 229, 255, 0.02) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+/* Hero Title Styling */
+.title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 5rem;
+    font-weight: 900;
+    text-align: center;
+    background: linear-gradient(180deg, #fff 30%, var(--primary-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.4));
+    margin-bottom: 0.5rem;
+    letter-spacing: -2px;
+}
+
+.subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    text-align: center;
+    color: var(--primary-cyan);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 3rem;
+    display: block;
+}
+
+/* Refined Glassmorphism Cards */
+.card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    padding: 2.5rem;
+    border-radius: 24px;
+    margin-bottom: 2.5rem;
+    box-shadow: var(--neon-shadow), inset 0 0 20px rgba(0, 229, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+    transition: 0.5s;
+    pointer-events: none;
+}
+
+.card:hover::after {
+    left: 100%;
+}
+
+/* Strategic Briefing Card */
+.briefing-card {
+    border-left: 5px solid var(--primary-cyan);
+    background: rgba(0, 229, 255, 0.03);
+    padding: 1.5rem;
+    border-radius: 0 16px 16px 0;
+    margin: 1rem 0;
+}
+
+.briefing-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    background: var(--primary-cyan);
+    color: var(--bg-deep);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+/* Headers */
+.section-header {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.section-header::before {
+    content: '///';
+    color: var(--primary-cyan);
+    font-weight: 900;
+}
+
+/* Metrics and DataFrames */
+div[data-testid="stMetric"] {
+    background: rgba(255,255,255,0.02);
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid rgba(0, 229, 255, 0.1);
+}
+
+div[data-testid="stDataFrame"] {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+}
+
+/* Sidebar Overhaul */
+section[data-testid="stSidebar"] {
+    background: rgba(3, 7, 20, 0.98);
+}
+
+button[kind="secondary"] {
+    background: transparent !important;
+    border: 1px solid var(--primary-cyan) !important;
+    color: var(--primary-cyan) !important;
+    border-radius: 30px !important;
+}
+
+button[kind="secondary"]:hover {
+    background: var(--primary-cyan) !important;
+    color: var(--bg-deep) !important;
+}
